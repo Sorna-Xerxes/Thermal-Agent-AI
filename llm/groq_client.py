@@ -1,16 +1,25 @@
 from groq import Groq
-import streamlit as st
+import os
 
 
 class GroqClient:
 
     def __init__(self):
 
+        api_key = os.getenv("GROQ_API_KEY")
+        model_name = os.getenv("MODEL_NAME")
+
+        if not api_key:
+            raise ValueError("GROQ_API_KEY is not set")
+
+        if not model_name:
+            raise ValueError("MODEL_NAME is not set")
+
         self.client = Groq(
-            api_key=st.secrets["GROQ_API_KEY"]
+            api_key=api_key
         )
 
-        self.model = st.secrets["MODEL_NAME"]
+        self.model = model_name
 
     def generate(self, prompt):
 

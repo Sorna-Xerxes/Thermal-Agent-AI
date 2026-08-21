@@ -8,7 +8,7 @@ print(f"Original rows: {len(df):,}")
 
 # Create a representative random sample
 sample = df.sample(
-    n=1000000,
+    n=50000,
     random_state=42
 )
 
